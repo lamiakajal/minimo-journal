@@ -182,3 +182,123 @@ test("posts: list, filter, search, paginate and read one", async () => {
   assert.equal((await postGet(request("/api/posts/missing"), slugContext("missing"))).status, 404);
 });
 
+test("likes and bookmarks need an account and toggle", async () => {
+  assert.equal((await likePost(request(`/api/posts/${SLUG}/like`, { method: "POST" }), slugContext(SLUG))).status, 401);
+
+  const { cookie } = await signUp("Gus", "gus@example.com");
+  const liked = await read(await likePost(request(`/api/posts/${SLUG}/like`, { method: "POST", cookie }), slugContext(SLUG)));
+  assert.deepEqual({ active: liked.active, count: liked.count }, { active: true, count: 1 });
+
+  const saved = await read(await bookmarkPost(request(`/api/posts/${SLUG}/bookmark`, { method: "POST", cookie }), slugContext(SLUG)));
+  assert.equal(saved.active, true);
+
+  const detail = await read(await postGet(request(`/api/posts/${SLUG}`, { cookie }), slugContext(SLUG)));
+  assert.deepEqual(detail.reactions, { likes: 1, liked: true, bookmarked: true });
+
+  const bookmarks = await read(await bookmarksGet(request("/api/me/bookmarks", { cookie }), undefined));
+  assert.deepEqual((bookmarks.items as { slug: string }[]).map((item) => item.slug), [SLUG]);
+
+  const unliked = await read(await likePost(request(`/api/posts/${SLUG}/like`, { method: "POST", cookie }), slugContext(SLUG)));
+  assert.equal(unliked.active, false);
+  assert.equal((await likePost(request("/api/posts/missing/like", { method: "POST", cookie }), slugContext("missing"))).status, 404);
+});
+
+test("comments: anyone can read, readers write and delete their own, strangers cannot", async () => {
+  assert.equal(
+    (await commentsPost(request(`/api/posts/${SLUG}/comments`, { method: "POST", body: { body: "Hello there" } }), slugContext(SLUG))).status,
+    401
+  );
+
+  const hana = await signUp("Hana", "hana@example.com");
+  const ivan = await signUp("Ivan", "ivan@example.com");
+
+  const created = await commentsPost(
+    request(`/api/posts/${SLUG}/comments`, { method: "POST", cookie: hana.cookie, body: { body: "  A lovely read.  " } }),
+    slugContext(SLUG)
+  );
+  assert.equal(created.status, 201);
+  const comment = (await read(created)).comment as { id: string; authorName: string; body: string };
+  assert.equal(comment.authorName, "Hana");
+  assert.equal(comment.body, "A lovely read.");
+
+  const invalid = await commentsPost(
+    request(`/api/posts/${SLUG}/comments`, { method: "POST", cookie: hana.cookie, body: { body: " " } }),
+    slugContext(SLUG)
+  );
+  assert.equal(invalid.status, 422);
+
+  const listed = await read(await commentsGet(request(`/api/posts/${SLUG}/comments`), slugContext(SLUG)));
+  assert.ok((listed.total as number) >= 1);
+
+  const stranger = await commentDelete(request(`/api/comments/${comment.id}`, { method: "DELETE", cookie: ivan.cookie }), idContext(comment.id));
+  assert.equal(stranger.status, 403);
+  const owner = await commentDelete(request(`/api/comments/${comment.id}`, { method: "DELETE", cookie: hana.cookie }), idContext(comment.id));
+  assert.equal(owner.status, 200);
+  const gone = await commentDelete(request(`/api/comments/${comment.id}`, { method: "DELETE", cookie: hana.cookie }), idContext(comment.id));
+  assert.equal(gone.status, 404);
+});
+
+test("admin: only administrators can publish, delete and read stats", async () => {
+  const reader = await signUp("Jo", "jo@example.com");
+  const article = {
+    slug: "written-through-the-api",
+    title: "Written through the API",
+    excerpt: "A short summary for the new story.",
+    category: "lifestyle",
+    cover: { src: "/photos/box-2.jpg", alt: "A cup of coffee", width: 420, height: 280 },
+    authorId: "lamia",
+    publishedAt: "2026-11-09",
+    body: [{ type: "p", text: "The first paragraph of a brand new story." }],
+  };
+
+  assert.equal((await postsPost(request("/api/posts", { method: "POST", body: article }), undefined)).status, 401);
+  assert.equal((await postsPost(request("/api/posts", { method: "POST", body: article, cookie: reader.cookie }), undefined)).status, 403);
+  assert.equal((await statsGet(request("/api/admin/stats", { cookie: reader.cookie }), undefined)).status, 403);
+
+  // Administrators are created by the seed script, never through the public sign-up
+  const repos = await getRepos();
+  await repos.users.create({ name: "Root", email: "root@example.com", passwordHash: await hashPassword("admin12345"), role: "admin" });
+  const login = await loginPost(request("/api/auth/login", { method: "POST", body: { email: "root@example.com", password: "admin12345" } }), undefined);
+  const cookie = cookieFrom(login);
+
+  const created = await postsPost(request("/api/posts", { method: "POST", body: article, cookie }), undefined);
+  assert.equal(created.status, 201);
+  assert.ok(((await read(created)).post as { readMinutes: number }).readMinutes >= 1);
+  assert.equal((await postsPost(request("/api/posts", { method: "POST", body: article, cookie }), undefined)).status, 200); // replaced
+
+  const invalid = await postsPost(request("/api/posts", { method: "POST", body: { ...article, slug: "Bad Slug" }, cookie }), undefined);
+  assert.equal(invalid.status, 422);
+
+  const stats = await read(await statsGet(request("/api/admin/stats", { cookie }), undefined));
+  assert.ok((stats.stats as { posts: number }).posts >= 10);
+
+  assert.equal((await postDelete(request(`/api/posts/${article.slug}`, { method: "DELETE", cookie }), slugContext(article.slug))).status, 200);
+  assert.equal((await postDelete(request(`/api/posts/${article.slug}`, { method: "DELETE", cookie }), slugContext(article.slug))).status, 404);
+});
+
+test("newsletter: subscribes once, reports duplicates and ignores bots", async () => {
+  const first = await newsletterPost(request("/api/newsletter", { method: "POST", body: { email: "reader@example.com" } }), undefined);
+  assert.equal(first.status, 201);
+  const second = await newsletterPost(request("/api/newsletter", { method: "POST", body: { email: "READER@example.com" } }), undefined);
+  assert.equal(second.status, 200);
+  assert.equal((await read(second)).alreadySubscribed, true);
+
+  assert.equal((await newsletterPost(request("/api/newsletter", { method: "POST", body: { email: "bad" } }), undefined)).status, 422);
+
+  const bot = await newsletterPost(request("/api/newsletter", { method: "POST", body: { email: "bot@example.com", website: "http://spam" } }), undefined);
+  assert.equal(bot.status, 201);
+  const again = await newsletterPost(request("/api/newsletter", { method: "POST", body: { email: "bot@example.com" } }), undefined);
+  assert.equal(again.status, 201); // the bot was never stored
+});
+
+test("bad bodies are rejected cleanly", async () => {
+  assert.equal((await registerPost(request("/api/auth/register", { method: "POST", body: "{oops" }), undefined)).status, 400);
+  assert.equal(
+    (await registerPost(request("/api/auth/register", { method: "POST", body: "{}", headers: { "content-type": "text/plain" } }), undefined)).status,
+    415
+  );
+  assert.equal(
+    (await registerPost(request("/api/auth/register", { method: "POST", body: { name: "x".repeat(20000) } }), undefined)).status,
+    413
+  );
+});
