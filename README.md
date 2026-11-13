@@ -167,3 +167,32 @@ minimo-journal/
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DESIGN.md](docs/DESIGN.md).
 
+---
+
+## ☁️ Deployment
+
+Deploy on [Vercel](https://vercel.com), add the environment variables and a MongoDB Atlas database. Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## 🔎 SEO
+
+The site is prepared so that searches for **Lamia Kajal** and for Minimo find it: names in metadata and structured data, `rel="author"` links, article markup and a dynamic sitemap. Checklist: [docs/SEO.md](docs/SEO.md).
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). The photographs in `public/photos` come from the original Minimo template; replace them with your own before publishing commercially.
+
+<div align="center">
+
+**Designed & developed by [Lamia Kajal](https://github.com/lamiakajal)**
+
+</div>
