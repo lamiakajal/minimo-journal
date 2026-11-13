@@ -4,15 +4,58 @@ import "./globals.css";
 import { AuthProvider } from "../components/auth/AuthProvider";
 import Footer from "../components/layout/Footer";
 import Masthead from "../components/layout/Masthead";
+import JsonLd from "../components/seo/JsonLd";
 import Preloader from "../components/ui/Preloader";
 import RouteProgress from "../components/ui/RouteProgress";
 import ScrollRail from "../components/ui/ScrollRail";
+import { siteJsonLd } from "../lib/jsonld";
 import { siteConfig } from "../lib/site";
 import { themeInitScript } from "../lib/theme";
 
+const title = `${siteConfig.name} | ${siteConfig.tagline} by ${siteConfig.author.name}`;
+
 export const metadata: Metadata = {
-  title: siteConfig.name,
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: title,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: siteConfig.keywords,
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.website }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  category: "magazine",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "en_US",
+    title,
+    description: siteConfig.description,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${siteConfig.name}, a magazine edited by ${siteConfig.author.name}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteConfig.description,
+    images: ["/og-image.png"],
+  },
+  // Optional: set GOOGLE_SITE_VERIFICATION to prove ownership in Google Search Console
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -51,6 +94,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <style>{".reveal,.quote-word{opacity:1!important;transform:none!important}.preloader{display:none!important}"}</style>
         </noscript>
 
+        <JsonLd data={siteJsonLd()} />
         <Preloader />
         <ScrollRail />
         <RouteProgress />
