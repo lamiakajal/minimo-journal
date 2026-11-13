@@ -34,3 +34,89 @@ Most portfolio sites are a page of cards. Minimo is a small **publishing platfor
 
 ![Day and night palettes](docs/images/palette.png)
 
+---
+
+## 🧭 Features
+
+**Reading experience**
+
+- Home page: cover story, table of contents, ticker, latest stories grid, photo diary carousel with lightbox, pull quote, reader letters carousel, contributors and the Sunday newsletter.
+- `/journal`: filter by section, search, load more. `/journal/[slug]`: drop cap, quotes, floating "minutes left" pill, like and save, share, comments, author card and related stories.
+- `/photodiary`: masonry gallery with a full-screen viewer (keyboard and touch friendly).
+- `/about`, `/privacy`, `/terms`, a contact-sheet style **404 page** and friendly error pages.
+
+**Accounts and API**
+
+- Register, sign in and sign out with Zod validation, scrypt password hashing and a hand-written, tested HS256 JWT.
+- Likes, bookmarks and comments (readers delete their own, administrators delete any).
+- Administrators publish or remove articles through the API.
+- Rate limiting, same-origin checks, honeypot spam trap, request size limits and security headers.
+
+**Quality**
+
+- Strict TypeScript, ESLint, **48 automated tests** (JWT, passwords, validation, both database layers, every API flow) and a GitHub Actions pipeline.
+- Accessible: skip link, labelled forms, keyboard navigation, focus styles and full `prefers-reduced-motion` support.
+- SEO: metadata, Open Graph, per-article structured data (`BlogPosting`), search box markup, dynamic `sitemap.xml`, `robots.txt` and a web manifest.
+
+---
+
+## 🛠️ Tech stack
+
+| Area | Technology |
+| ---- | ---------- |
+| Framework | Next.js 16 (App Router), React 19 with React Compiler |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS 4 and hand-written CSS keyframes |
+| Database | MongoDB with Mongoose (in-memory demo database as a fallback) |
+| Auth | JWT (HS256, httpOnly cookie), scrypt password hashing |
+| Validation | Zod |
+| Tests | `node:test` with `tsx` |
+| CI/CD | GitHub Actions and Vercel |
+
+---
+
+## 🚀 Getting started
+
+**Requirements:** Node.js 22 or newer.
+
+```bash
+# 1. Clone and install
+git clone https://github.com/lamiakajal/minimo-journal.git
+cd minimo-journal
+npm install
+
+# 2. Create your environment file and generate a JWT secret
+cp .env.example .env.local
+npm run keygen          # paste the JWT_SECRET line into .env.local
+
+# 3. Start the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the site runs in **demo mode**: accounts, likes and comments live in memory and disappear when the server restarts. To keep them, follow [docs/MONGODB.md](docs/MONGODB.md), then run `npm run seed` once.
+
+### Scripts
+
+| Command | Description |
+| ------- | ----------- |
+| `npm run dev` | Start the development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | Lint with ESLint |
+| `npm run typecheck` | Check types with TypeScript |
+| `npm test` | Run the test suite |
+| `npm run seed` | Publish the launch issue and create the administrator |
+| `npm run keygen` | Print a random `JWT_SECRET` |
+
+### Environment variables
+
+| Variable | Required | Description |
+| -------- | -------- | ----------- |
+| `JWT_SECRET` | production | At least 32 characters. Signs login tokens |
+| `MONGODB_URI` | production | MongoDB connection string. Empty = demo mode |
+| `MONGODB_DB` | optional | Database name (default `minimo`) |
+| `NEXT_PUBLIC_SITE_URL` | recommended | Public URL for canonical links and the sitemap |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for `npm run seed` | Creates the administrator account |
+| `SESSION_DAYS` | optional | Login lifetime in days (default 7) |
+| `RATE_LIMIT_MAX` | optional | Write requests per minute per IP (default 10) |
+| `GOOGLE_SITE_VERIFICATION` | optional | Google Search Console token |
+
