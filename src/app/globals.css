@@ -241,3 +241,78 @@ h1, h2, h3, h4 {
   21% { opacity: 0.8; }
 }
 
+/* ==========================================================================
+   Animation classes
+   ========================================================================== */
+.animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; will-change: transform; }
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 40s linear infinite; }
+.animate-float { animation: float-y 7s ease-in-out infinite; will-change: transform; }
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-flicker { animation: flicker 5s linear infinite; }
+.animate-pop { animation: pop 0.45s ease-out; }
+
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-duration, 40s) linear infinite; }
+.marquee-track.reverse { animation-name: marquee-reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Headline line: the wrapper masks, the inner span slides up */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-mask > span {
+  display: block;
+  animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--line-delay, 0s);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+.film-track { display: flex; width: max-content; animation: film-slide 14s linear infinite; }
+
+.carousel-progress {
+  transform-origin: left;
+  animation: progress-fill 7s linear forwards;
+}
+
+.burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  animation: burst 0.6s ease-out forwards;
+}
+
+.preloader { animation: preloader-failsafe 0.4s ease 8s forwards; }
+
+/* Lines that draw themselves when their parent .reveal becomes visible */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.reveal.is-visible .draw-line { transform: scaleX(1); }
+
+/* Pull quote words appear one after another once the quote is visible */
+.quote-word { opacity: 0.12; }
+.reveal.is-visible .quote-word {
+  animation: word-in 0.7s ease forwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
