@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Night mode is driven by a .dark class on <html> (see lib/theme.ts), not only by the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design tokens. Tailwind 4 turns them into utilities: bg-paper, text-ink, border-rule ...
+   The look: a printed magazine. Warm paper, black ink, one terracotta accent.
+   ========================================================================== */
+@theme {
+  --color-paper: #f7f4ee;
+  --color-card: #fffdf9;
+  --color-wash: #eee9dd;
+  --color-ink: #141414;
+  --color-muted: #6a655a;
+  --color-rule: #d8d2c4;
+  --color-accent: #b4532a;
+  --color-accent-soft: #f1ddd2;
+
+  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
