@@ -63,3 +63,17 @@ Body blocks: `{type:"p"|"h2", text}`, `{type:"quote", text, cite?}`, `{type:"ima
 | `DELETE /api/comments/:id` | owner or admin | Remove a comment |
 | `GET /api/me/bookmarks` | reader | `{ total, items }` |
 
+## Other
+
+| Endpoint | Description |
+| -------- | ----------- |
+| `POST /api/newsletter` | Body `{ email }`. Subscribing twice is safe (`alreadySubscribed: true`) |
+| `GET /api/health` | `{ status, storage }` where `storage` is `mongodb` or `memory` |
+| `GET /api/admin/stats` (administrator) | `{ stats: { users, posts, subscribers } }` |
+
+## Protections built in
+
+- Zod validation and cleaning of every payload.
+- Rate limiting: 10 write requests per minute per IP by default (`RATE_LIMIT_MAX`).
+- Same-origin check on every write, 16 KB body limit and a strict content-type check.
+- Honeypot field (`website`) on the newsletter form.
