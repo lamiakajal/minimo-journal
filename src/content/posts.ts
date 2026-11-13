@@ -148,6 +148,127 @@ export const posts: Post[] = [
       },
     ],
   }),
+  define({
+    slug: "two-days-one-bridge-no-plan",
+    title: "Two days, one bridge, no plan",
+    excerpt:
+      "We arrived in a foggy city with a single landmark on our list. Everything good that happened came from the hours we left empty.",
+    category: "travel",
+    cover: {
+      src: "/photos/box-3.jpg",
+      alt: "Two friends making peace signs in front of a bridge in fog",
+      width: 420,
+      height: 280,
+    },
+    authorId: "nusrat",
+    publishedAt: "2026-10-14",
+    tags: ["city breaks", "walking", "fog"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "The plan was to see one bridge. That was it. A friend had told us it was the most photographed structure in the country and we wanted to find out why, so we booked two nights, packed light and promised each other not to build an itinerary.",
+      },
+      {
+        type: "p",
+        text: "Naturally, the fog arrived first. We walked to the viewpoint on the first morning and found a white wall where the bridge should have been. People around us sighed and checked their phones. We laughed, made peace signs at the nothing and took a photograph of ourselves in front of it, which is now my favourite picture of the whole trip.",
+      },
+      { type: "h2", text: "What the empty hours gave us" },
+      {
+        type: "p",
+        text: "With the main attraction hidden, we had no choice but to wander. We found a bakery that sold cardamom buns still warm from the oven. We found a bookshop with a cat asleep on the poetry shelf. We found a hill with a bench and a view of rooftops, where an old man told us which chimney belonged to which family, a lesson in local history that no guidebook could match.",
+      },
+      {
+        type: "p",
+        text: "On the second afternoon the fog finally lifted, quickly, as if someone had pulled a curtain. The bridge appeared, enormous and orange against the blue, and it was every bit as impressive as promised. But we had already got what we came for, without noticing. We had learned to read a city at walking speed.",
+      },
+      {
+        type: "p",
+        text: "If you visit somewhere famous, leave at least half your hours unplanned. The postcard sight will be there tomorrow. The bakery, the cat and the old man on the bench might not.",
+      },
+    ],
+  }),
+  define({
+    slug: "what-the-fog-taught-me-about-walking",
+    title: "What the fog taught me about walking",
+    excerpt:
+      "On a misty ridge with no view at all, I finally understood why people say the journey matters more than the summit.",
+    category: "lifestyle",
+    cover: {
+      src: "/photos/box-4.jpg",
+      alt: "A hiker in a woollen beanie and jacket looking into misty hills",
+      width: 420,
+      height: 280,
+    },
+    authorId: "tanvir",
+    publishedAt: "2026-10-07",
+    tags: ["hiking", "mindfulness", "photography"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "I climbed the ridge for the view. Everybody does. A photographer's reputation is built on the sunrise he caught from the top, and I had carried a tripod, two lenses and a thermos up four hundred metres of wet stone to earn mine.",
+      },
+      {
+        type: "p",
+        text: "At the summit there was nothing. A grey wall of mist, soft and total, closed around us at arm's length. My friend stood in front of it with his hands in his pockets, looking at nothing, and I raised the camera out of habit. Then I lowered it again. There was something in that stillness that I did not want to interrupt with a shutter.",
+      },
+      { type: "h2", text: "Seeing less, noticing more" },
+      {
+        type: "p",
+        text: "Without a horizon to chase, my attention fell back to small things. The sound of our boots on gravel. The wet smell of moss. Droplets of water lined up on the strap of my bag like tiny lenses. I realised I had been walking for years with my eyes fixed on the next landmark, missing the ground that carried me there.",
+      },
+      {
+        type: "quote",
+        text: "Fog does not hide the world. It edits it down to what is close enough to matter.",
+        cite: "Tanvir Alam",
+      },
+      {
+        type: "p",
+        text: "We waited an hour. The mist never lifted. We ate sandwiches in near silence, took one photograph, this one, and walked back down feeling oddly rich. I have shot sunrises since, and some are better pictures. But none taught me as much as the morning I came home with a single frame and a quieter head.",
+      },
+    ],
+  }),
+  define({
+    slug: "a-playlist-for-dirt-roads",
+    title: "A playlist for dirt roads",
+    excerpt:
+      "Some songs only make sense with the windows down and gravel under the tyres. These are the ones we keep for the long way home.",
+    category: "music",
+    cover: {
+      src: "/photos/box-5.jpg",
+      alt: "A woman in a wide-brimmed hat and patterned poncho walking down a country path",
+      width: 420,
+      height: 280,
+    },
+    authorId: "rafi",
+    publishedAt: "2026-09-30",
+    tags: ["playlists", "road trips", "folk"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "A good road playlist has a shape. It begins with something gentle that lets the engine settle, builds to a song everyone can shout, dips into a stretch of quiet and saves the best for the last forty minutes, when the light goes golden and no one wants to talk.",
+      },
+      {
+        type: "p",
+        text: "I have been refining mine for years, mostly by testing it on the same dirt road behind my grandfather's village. The rules are simple. Acoustic guitars sound better on gravel. Female harmonies sound better at dusk. And anything with a slide guitar belongs to the last hour, when the dust catches the sunlight and the car feels like it is floating.",
+      },
+      { type: "h2", text: "How to build your own" },
+      {
+        type: "p",
+        text: "Start with ten songs you could sing without the lyrics. Add three that make you slightly sad in a pleasant way. Remove anything that needs a screen to appreciate. Then drive the route once, listening for the songs that fight the landscape, and replace them with ones that agree with it.",
+      },
+      {
+        type: "p",
+        text: "Pay attention to the transitions as well. A song that ends in a fade will make the next one feel like a fresh start. A song that ends abruptly feels like a cliff. You are not just choosing music; you are choosing the pauses between the music, and that is where the road gets to speak.",
+      },
+      {
+        type: "p",
+        text: "My current favourite closer is a six-minute instrumental that I will not name, because the point is to find your own. Park somewhere safe, switch off the engine and let the last chord fade into the sound of wind in the grass. That silence is the final track.",
+      },
+    ],
+  }),
 ];
 
 export const featuredPost: Post = posts.find((post) => post.featured) ?? posts[0];
