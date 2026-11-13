@@ -36,3 +36,30 @@ Errors:
 
 Password rules: 8 to 72 characters, with letters and at least one number.
 
+## Articles
+
+### `GET /api/posts?category=music&q=vinyl&page=1&limit=6`
+`{ items, total, page, pages }`, newest first. `category` is one of `lifestyle`, `photodiary`, `music`, `travel`.
+`limit` is at most 24.
+
+### `GET /api/posts/:slug`
+`{ post, reactions: { likes, liked, bookmarked }, commentCount }`. `liked` and `bookmarked` describe the signed-in viewer.
+
+### `POST /api/posts` (administrator)
+Publishes an article, or replaces the one with the same `slug`. See [AUTH.md](AUTH.md) for a complete example.
+Body blocks: `{type:"p"|"h2", text}`, `{type:"quote", text, cite?}`, `{type:"image", src, alt, caption}`.
+`readMinutes` is calculated by the server.
+
+### `DELETE /api/posts/:slug` (administrator)
+
+## Reactions and comments
+
+| Endpoint | Auth | Description |
+| -------- | ---- | ----------- |
+| `POST /api/posts/:slug/like` | reader | Toggle your like: `{ active, count }` |
+| `POST /api/posts/:slug/bookmark` | reader | Toggle your bookmark: `{ active, count }` |
+| `GET /api/posts/:slug/comments?limit=50&offset=0` | public | `{ total, items }`, newest first |
+| `POST /api/posts/:slug/comments` | reader | Body `{ body }` (2 to 1000 characters) |
+| `DELETE /api/comments/:id` | owner or admin | Remove a comment |
+| `GET /api/me/bookmarks` | reader | `{ total, items }` |
+
