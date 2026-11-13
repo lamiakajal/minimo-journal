@@ -120,3 +120,50 @@ Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the s
 | `RATE_LIMIT_MAX` | optional | Write requests per minute per IP (default 10) |
 | `GOOGLE_SITE_VERIFICATION` | optional | Google Search Console token |
 
+---
+
+## 📡 API at a glance
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| POST | `/api/auth/register` · `/login` · `/logout` | Account and session |
+| GET | `/api/auth/me` | The signed-in user (or `null`) |
+| GET | `/api/posts` | List articles (`category`, `q`, `page`, `limit`) |
+| POST | `/api/posts` | Publish an article (administrator) |
+| GET · DELETE | `/api/posts/:slug` | Read an article with its reactions · remove it (administrator) |
+| POST | `/api/posts/:slug/like` · `/bookmark` | Toggle a reaction (signed in) |
+| GET · POST | `/api/posts/:slug/comments` | Read comments · add one (signed in) |
+| DELETE | `/api/comments/:id` | Delete your comment |
+| GET | `/api/me/bookmarks` | Your reading list |
+| POST | `/api/newsletter` | Join the Sunday letter |
+| GET | `/api/health` · `/api/admin/stats` | Health · totals (administrator) |
+
+Full reference with examples: [docs/API.md](docs/API.md). How sign-in works: [docs/AUTH.md](docs/AUTH.md).
+
+---
+
+## 📂 Project structure
+
+```text
+minimo-journal/
+├── .github/                   # CI, issue and pull request templates
+├── docs/                      # Architecture, API, auth, MongoDB, design, SEO and deployment guides
+├── public/                    # Photographs, illustrations, logo and Open Graph image
+├── scripts/                   # seed.ts, generate-secret.mjs
+├── src/
+│   ├── app/                   # Routes: pages, API route handlers, SEO files
+│   ├── components/
+│   │   ├── home/              # Hero, ticker, stories grid, carousels, quote, newsletter
+│   │   ├── post/              # Article body, reactions, comments, reading progress
+│   │   ├── auth/              # AuthProvider, forms
+│   │   ├── layout/            # Masthead, footer, legal page
+│   │   ├── ui/                # Preloader, scroll rail, reveal, lightbox, cards ...
+│   │   └── seo/               # JSON-LD
+│   ├── content/               # Launch issue: articles, photo diary, letters, authors
+│   ├── lib/                   # Config, JWT, passwords, validation, HTTP helpers, db layer
+│   └── types/                 # Shared TypeScript types
+└── tests/                     # Unit and API tests
+```
+
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DESIGN.md](docs/DESIGN.md).
+
