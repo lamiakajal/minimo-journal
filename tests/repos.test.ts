@@ -97,3 +97,16 @@ function runContract(label: string, make: () => Repos): void {
   });
 }
 
+runContract("memory repos", () => createMemoryRepos());
+runContract("mongodb repos (fake models)", () => createMongoRepos(createFakeModels(), async () => undefined));
+
+test("mongodb repos seed the launch issue only when the collection is empty", async () => {
+  const models = createFakeModels();
+  const repos = createMongoRepos(models, async () => undefined);
+  assert.equal(await repos.posts.count(), launchIssue.length);
+
+  await repos.posts.remove("why-we-still-buy-vinyl");
+  // A second set of repositories on the same data must not bring the deleted article back
+  const again = createMongoRepos(models, async () => undefined);
+  assert.equal(await again.posts.count(), launchIssue.length - 1);
+});
