@@ -1,3 +1,198 @@
+<div align="center">
+
+<img src="docs/images/cover.png" alt="Minimo - a quiet magazine in black and white" width="100%" />
+
 # Minimo
 
-A quiet, black-and-white magazine about lifestyle, photography, music and slow travel. Work in progress.
+**A quiet, black-and-white magazine about lifestyle, photography, music and slow travel.**
+A full-stack Next.js app with TypeScript, MongoDB (Mongoose), JWT sign-in, a day and a night edition and a lot of careful motion.
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://mongoosejs.com/)
+[![CI](https://img.shields.io/github/actions/workflow/status/lamiakajal/minimo-journal/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/lamiakajal/minimo-journal/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+
+[Live site](https://minimo.lamiakajal.com) · [Report a bug](https://github.com/lamiakajal/minimo-journal/issues/new?template=bug_report.md) · [Request a feature](https://github.com/lamiakajal/minimo-journal/issues/new?template=feature_request.md)
+
+</div>
+
+Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [lamiakajal.com](https://lamiakajal.com)
+
+---
+
+## ✨ What makes Minimo special
+
+Most portfolio sites are a page of cards. Minimo is a small **publishing platform** that happens to look like a printed magazine.
+
+- **A real journal.** Articles live in MongoDB, with categories, search, pagination ("Load more"), reading time, related stories and a table of contents on the cover.
+- **Readers, not just visitors.** Sign up, then like stories, save them to a reading list and join the conversation. Sessions use **JWT in an httpOnly cookie**.
+- **Day and Night editions.** Two hand-tuned palettes (warm paper and black ink, or warm black and amber), no flash on load, and it follows your system setting until you choose.
+- **Editorial motion.** A "darkroom" loading screen with a live percentage, headlines that slide up from behind a mask, slow Ken Burns photographs, a turning round stamp, endless outlined tickers, swipeable polaroids, a pull quote whose words fade in one by one and a vertical scroll rail with a pulsing dot.
+- **Works without a database.** No `MONGODB_URI`? Minimo starts in demo mode with an in-memory database, so you can try everything in one command.
+
+![Day and night palettes](docs/images/palette.png)
+
+---
+
+## 🧭 Features
+
+**Reading experience**
+
+- Home page: cover story, table of contents, ticker, latest stories grid, photo diary carousel with lightbox, pull quote, reader letters carousel, contributors and the Sunday newsletter.
+- `/journal`: filter by section, search, load more. `/journal/[slug]`: drop cap, quotes, floating "minutes left" pill, like and save, share, comments, author card and related stories.
+- `/photodiary`: masonry gallery with a full-screen viewer (keyboard and touch friendly).
+- `/about`, `/privacy`, `/terms`, a contact-sheet style **404 page** and friendly error pages.
+
+**Accounts and API**
+
+- Register, sign in and sign out with Zod validation, scrypt password hashing and a hand-written, tested HS256 JWT.
+- Likes, bookmarks and comments (readers delete their own, administrators delete any).
+- Administrators publish or remove articles through the API.
+- Rate limiting, same-origin checks, honeypot spam trap, request size limits and security headers.
+
+**Quality**
+
+- Strict TypeScript, ESLint, **48 automated tests** (JWT, passwords, validation, both database layers, every API flow) and a GitHub Actions pipeline.
+- Accessible: skip link, labelled forms, keyboard navigation, focus styles and full `prefers-reduced-motion` support.
+- SEO: metadata, Open Graph, per-article structured data (`BlogPosting`), search box markup, dynamic `sitemap.xml`, `robots.txt` and a web manifest.
+
+---
+
+## 🛠️ Tech stack
+
+| Area | Technology |
+| ---- | ---------- |
+| Framework | Next.js 16 (App Router), React 19 with React Compiler |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS 4 and hand-written CSS keyframes |
+| Database | MongoDB with Mongoose (in-memory demo database as a fallback) |
+| Auth | JWT (HS256, httpOnly cookie), scrypt password hashing |
+| Validation | Zod |
+| Tests | `node:test` with `tsx` |
+| CI/CD | GitHub Actions and Vercel |
+
+---
+
+## 🚀 Getting started
+
+**Requirements:** Node.js 22 or newer.
+
+```bash
+# 1. Clone and install
+git clone https://github.com/lamiakajal/minimo-journal.git
+cd minimo-journal
+npm install
+
+# 2. Create your environment file and generate a JWT secret
+cp .env.example .env.local
+npm run keygen          # paste the JWT_SECRET line into .env.local
+
+# 3. Start the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Without `MONGODB_URI` the site runs in **demo mode**: accounts, likes and comments live in memory and disappear when the server restarts. To keep them, follow [docs/MONGODB.md](docs/MONGODB.md), then run `npm run seed` once.
+
+### Scripts
+
+| Command | Description |
+| ------- | ----------- |
+| `npm run dev` | Start the development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | Lint with ESLint |
+| `npm run typecheck` | Check types with TypeScript |
+| `npm test` | Run the test suite |
+| `npm run seed` | Publish the launch issue and create the administrator |
+| `npm run keygen` | Print a random `JWT_SECRET` |
+
+### Environment variables
+
+| Variable | Required | Description |
+| -------- | -------- | ----------- |
+| `JWT_SECRET` | production | At least 32 characters. Signs login tokens |
+| `MONGODB_URI` | production | MongoDB connection string. Empty = demo mode |
+| `MONGODB_DB` | optional | Database name (default `minimo`) |
+| `NEXT_PUBLIC_SITE_URL` | recommended | Public URL for canonical links and the sitemap |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | for `npm run seed` | Creates the administrator account |
+| `SESSION_DAYS` | optional | Login lifetime in days (default 7) |
+| `RATE_LIMIT_MAX` | optional | Write requests per minute per IP (default 10) |
+| `GOOGLE_SITE_VERIFICATION` | optional | Google Search Console token |
+
+---
+
+## 📡 API at a glance
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| POST | `/api/auth/register` · `/login` · `/logout` | Account and session |
+| GET | `/api/auth/me` | The signed-in user (or `null`) |
+| GET | `/api/posts` | List articles (`category`, `q`, `page`, `limit`) |
+| POST | `/api/posts` | Publish an article (administrator) |
+| GET · DELETE | `/api/posts/:slug` | Read an article with its reactions · remove it (administrator) |
+| POST | `/api/posts/:slug/like` · `/bookmark` | Toggle a reaction (signed in) |
+| GET · POST | `/api/posts/:slug/comments` | Read comments · add one (signed in) |
+| DELETE | `/api/comments/:id` | Delete your comment |
+| GET | `/api/me/bookmarks` | Your reading list |
+| POST | `/api/newsletter` | Join the Sunday letter |
+| GET | `/api/health` · `/api/admin/stats` | Health · totals (administrator) |
+
+Full reference with examples: [docs/API.md](docs/API.md). How sign-in works: [docs/AUTH.md](docs/AUTH.md).
+
+---
+
+## 📂 Project structure
+
+```text
+minimo-journal/
+├── .github/                   # CI, issue and pull request templates
+├── docs/                      # Architecture, API, auth, MongoDB, design, SEO and deployment guides
+├── public/                    # Photographs, illustrations, logo and Open Graph image
+├── scripts/                   # seed.ts, generate-secret.mjs
+├── src/
+│   ├── app/                   # Routes: pages, API route handlers, SEO files
+│   ├── components/
+│   │   ├── home/              # Hero, ticker, stories grid, carousels, quote, newsletter
+│   │   ├── post/              # Article body, reactions, comments, reading progress
+│   │   ├── auth/              # AuthProvider, forms
+│   │   ├── layout/            # Masthead, footer, legal page
+│   │   ├── ui/                # Preloader, scroll rail, reveal, lightbox, cards ...
+│   │   └── seo/               # JSON-LD
+│   ├── content/               # Launch issue: articles, photo diary, letters, authors
+│   ├── lib/                   # Config, JWT, passwords, validation, HTTP helpers, db layer
+│   └── types/                 # Shared TypeScript types
+└── tests/                     # Unit and API tests
+```
+
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DESIGN.md](docs/DESIGN.md).
+
+---
+
+## ☁️ Deployment
+
+Deploy on [Vercel](https://vercel.com), add the environment variables and a MongoDB Atlas database. Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+---
+
+## 🔎 SEO
+
+The site is prepared so that searches for **Lamia Kajal** and for Minimo find it: names in metadata and structured data, `rel="author"` links, article markup and a dynamic sitemap. Checklist: [docs/SEO.md](docs/SEO.md).
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: [SECURITY.md](SECURITY.md).
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). The photographs in `public/photos` come from the original Minimo template; replace them with your own before publishing commercially.
+
+<div align="center">
+
+**Designed & developed by [Lamia Kajal](https://github.com/lamiakajal)**
+
+</div>
