@@ -269,6 +269,123 @@ export const posts: Post[] = [
       },
     ],
   }),
+  define({
+    slug: "driving-north-until-the-road-ends",
+    title: "Driving north until the road ends",
+    excerpt:
+      "Three hours without another car, a curve in the tarmac and a landscape so white it looked unfinished.",
+    category: "travel",
+    cover: {
+      src: "/photos/box-6.jpg",
+      alt: "An empty tarmac road curving through a snowy landscape",
+      width: 420,
+      height: 280,
+    },
+    authorId: "nusrat",
+    publishedAt: "2026-09-22",
+    tags: ["road trip", "winter", "solitude"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "There is a road in the far north that simply stops. No sign announces it. The tarmac narrows, the snow takes over and the horizon folds into a pale blue line. We drove towards it for three hours, passing one farmhouse, a flock of sheep in jackets of frost and not a single other vehicle.",
+      },
+      {
+        type: "p",
+        text: "The silence in the car changed as the miles stacked up. At first we chatted. Then we described what we saw in short sentences. By the last hour we were simply driving, sharing a flask of tea and taking turns to say, quietly, look at that.",
+      },
+      { type: "h2", text: "Practical notes for the empty road" },
+      {
+        type: "p",
+        text: "Fill the tank when you see a petrol station; you will not see another. Carry a blanket, a shovel and more food than you expect to eat. Tell somebody your route. Download the maps before you leave because the signal fades long before the road does. And drive slower than feels necessary: ice does not announce itself either.",
+      },
+      {
+        type: "quote",
+        text: "Solitude is not the absence of people. It is the presence of enough space to hear yourself think.",
+      },
+      {
+        type: "p",
+        text: "When the tarmac finally gave way, we parked and stepped out. The cold was so clean it felt like a new sense. We stood for ten minutes without photographing anything, then turned around and drove south with the heater on and the radio off, carrying a small, private piece of white silence home with us.",
+      },
+    ],
+  }),
+  define({
+    slug: "why-we-still-buy-vinyl",
+    title: "Why we still buy vinyl",
+    excerpt:
+      "Streaming made every song available. Records made one album matter again. A short defence of the slow way to listen.",
+    category: "music",
+    cover: {
+      src: "/photos/vinyl.svg",
+      alt: "A black and white drawing of a vinyl record with concentric grooves",
+      width: 800,
+      height: 534,
+    },
+    authorId: "rafi",
+    publishedAt: "2026-09-15",
+    tags: ["vinyl", "listening", "collecting"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Last winter I bought a record I did not need. It was a second-hand pressing of an album I already owned on three different services, and it cost more than a month of my streaming subscription. I carried it home under my coat like contraband and, for the first time in years, listened to an album from the first note to the last.",
+      },
+      {
+        type: "p",
+        text: "That is the real appeal of vinyl, and it is not about sound quality, whatever the forums argue. It is about friction. A record asks something of you. You have to choose it, take it out of the sleeve, lower the needle and, twenty minutes later, stand up and turn it over. That small effort is a promise that you are really going to listen.",
+      },
+      { type: "h2", text: "Owning less, hearing more" },
+      {
+        type: "p",
+        text: "When every song in the world is one tap away, none of them feels precious. A shelf of two hundred records is the opposite of infinite, and that limit is a gift. You start to know each album the way you know a friend's handwriting: the crackle before track three, the scratch that makes the piano jump, the cover you have stared at so long it feels like a place.",
+      },
+      {
+        type: "p",
+        text: "I am not saying streaming is the enemy. I use it daily to discover music and to listen in the car. But I also keep a ritual that no algorithm can offer: a Sunday afternoon, one side of one record and a cup of tea going cold on the arm of the sofa. When the needle lifts at the end of the side, the silence that follows is the best bit of the whole experience.",
+      },
+    ],
+  }),
+  define({
+    slug: "a-beginners-guide-to-slow-travel",
+    title: "A beginner's guide to slow travel",
+    excerpt:
+      "Stay longer, see less, and let one place work its way into you. Six habits that turn a holiday into a journey.",
+    category: "travel",
+    cover: {
+      src: "/photos/map.svg",
+      alt: "A black and white drawing of a folded map with a dotted route",
+      width: 800,
+      height: 534,
+    },
+    authorId: "nusrat",
+    publishedAt: "2026-09-08",
+    tags: ["slow travel", "guides", "planning"],
+    featured: false,
+    body: [
+      {
+        type: "p",
+        text: "Slow travel is not a trend. It is what travelling used to be before cheap flights made it possible to see five countries in a week. The idea is simple: spend more time in fewer places, travel over land where you can, and let a destination reveal itself instead of ticking it off a list.",
+      },
+      { type: "h2", text: "Six habits worth borrowing" },
+      {
+        type: "p",
+        text: "First, book your first two nights only. Everything after that can be decided once you have met the place. Second, choose a base and make day trips; unpacking once is a small luxury that changes your mood. Third, eat where the menu is short and the room is full of people who live nearby.",
+      },
+      {
+        type: "p",
+        text: "Fourth, use local transport and give it time. A slow train between two towns teaches you more about a country than any tour. Fifth, learn ten words of the language, and use them badly and cheerfully. People respond to effort, not accuracy. Sixth, leave one afternoon a week completely empty and sit somewhere with a notebook.",
+      },
+      {
+        type: "quote",
+        text: "You do not discover a place by crossing it. You discover it by staying until it forgets you are a visitor.",
+        cite: "Nusrat Jahan",
+      },
+      {
+        type: "p",
+        text: "You will see fewer sights. You will also remember more of them. Ask anyone who has spent a week in one village what they know about it and they will talk for an hour. Ask someone who saw eight cities in the same time and they will show you a photograph of a fountain.",
+      },
+    ],
+  }),
 ];
 
 export const featuredPost: Post = posts.find((post) => post.featured) ?? posts[0];
