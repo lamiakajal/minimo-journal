@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+/* Night mode is driven by a .dark class on <html> (see lib/theme.ts), not only by the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Design tokens. Tailwind 4 turns them into utilities: bg-paper, text-ink, border-rule ...
+   The look: a printed magazine. Warm paper, black ink, one terracotta accent.
+   ========================================================================== */
+@theme {
+  --color-paper: #f7f4ee;
+  --color-card: #fffdf9;
+  --color-wash: #eee9dd;
+  --color-ink: #141414;
+  --color-muted: #6a655a;
+  --color-rule: #d8d2c4;
+  --color-accent: #b4532a;
+  --color-accent-soft: #f1ddd2;
+
+  --font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   Night edition: the same variables, redefined. Every utility follows automatically.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --scroll-track: #ece7da;
+  --grain-opacity: 0.35;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #0e0e0f;
+  --color-card: #161617;
+  --color-wash: #1b1b1c;
+  --color-ink: #ece8df;
+  --color-muted: #9d988c;
+  --color-rule: #2d2d2f;
+  --color-accent: #e0a36b;
+  --color-accent-soft: #3a2a1d;
+  --scroll-track: #151516;
+  --grain-opacity: 0.5;
+}
+
+/* While the theme is switching, colours fade instead of jumping */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Slim scrollbar: a thin ink thumb, like a column rule */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border: 2px solid var(--scroll-track);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--color-ink) var(--scroll-track); }
+}
+
+/* ==========================================================================
+   Magazine details
+   ========================================================================== */
+
+/* Small caps label used above headings, in the style of a printed section marker */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* A subtle film grain over image areas (parent needs `relative`) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.dark .grain::after { mix-blend-mode: screen; opacity: 0.18; }
+
+/* Text with a hand-drawn underline that grows on hover */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover,
+.group:hover .link-sweep,
+.group:focus-visible .link-sweep {
+  background-size: 100% 1px;
+}
+
+/* Outlined giant type (footer wordmark, ticker) */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  transition: color 0.8s ease;
+}
+.text-outline:hover { color: var(--color-ink); }
+
+/* ==========================================================================
+   Keyframes (loops only change transform, opacity or clip-path)
+   ========================================================================== */
+
+/* Endless ticker: the list is rendered twice, so -50% loops seamlessly */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-reverse {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Slow zoom on cover photographs, like a documentary film */
+@keyframes kenburns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+/* Headline lines slide up from behind a mask */
+@keyframes line-up {
+  from { transform: translate3d(0, 110%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Film frames sliding behind the loading screen */
+@keyframes film-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* The heart burst when an article is liked */
+@keyframes burst {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* Timer for the letters carousel (its end moves to the next letter) */
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Words fading in one by one in the pull quote */
+@keyframes word-in {
+  from { opacity: 0.12; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* If JavaScript never finishes loading, the loading screen hides itself after 8 seconds */
+@keyframes preloader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+/* Soft flicker used on the 404 page: a frame that never developed */
+@keyframes flicker {
+  0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; }
+  20%, 64% { opacity: 0.35; }
+  21% { opacity: 0.8; }
+}
+
+/* ==========================================================================
+   Animation classes
+   ========================================================================== */
+.animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; will-change: transform; }
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 40s linear infinite; }
+.animate-float { animation: float-y 7s ease-in-out infinite; will-change: transform; }
+.animate-fade-up { animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-flicker { animation: flicker 5s linear infinite; }
+.animate-pop { animation: pop 0.45s ease-out; }
+
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-duration, 40s) linear infinite; }
+.marquee-track.reverse { animation-name: marquee-reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Headline line: the wrapper masks, the inner span slides up */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.line-mask > span {
+  display: block;
+  animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--line-delay, 0s);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+.film-track { display: flex; width: max-content; animation: film-slide 14s linear infinite; }
+
+.carousel-progress {
+  transform-origin: left;
+  animation: progress-fill 7s linear forwards;
+}
+
+.burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 2px solid var(--color-accent);
+  animation: burst 0.6s ease-out forwards;
+}
+
+.preloader { animation: preloader-failsafe 0.4s ease 8s forwards; }
+
+/* Lines that draw themselves when their parent .reveal becomes visible */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+.reveal.is-visible .draw-line { transform: scaleX(1); }
+
+/* Pull quote words appear one after another once the quote is visible */
+.quote-word { opacity: 0.12; }
+.reveal.is-visible .quote-word {
+  animation: word-in 0.7s ease forwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ==========================================================================
+   Scroll reveal (see components/ui/Reveal.tsx)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-direction="left"] { transform: translate3d(-36px, 0, 0); }
+.reveal[data-direction="right"] { transform: translate3d(36px, 0, 0); }
+.reveal[data-direction="zoom"] { transform: scale(0.96); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   Respect visitors who prefer reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+  .draw-line { transform: scaleX(1); }
+  .quote-word { opacity: 1; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .carousel-progress { animation: none !important; transform: scaleX(0); }
+}
+
+/* Article typography */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 4.9em;
+  font-weight: 600;
+  line-height: 0.78;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--color-accent);
+}
