@@ -22,3 +22,39 @@
   --font-sans: "Ubuntu", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* ==========================================================================
+   Night edition: the same variables, redefined. Every utility follows automatically.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --scroll-track: #ece7da;
+  --grain-opacity: 0.35;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #0e0e0f;
+  --color-card: #161617;
+  --color-wash: #1b1b1c;
+  --color-ink: #ece8df;
+  --color-muted: #9d988c;
+  --color-rule: #2d2d2f;
+  --color-accent: #e0a36b;
+  --color-accent-soft: #3a2a1d;
+  --scroll-track: #151516;
+  --grain-opacity: 0.5;
+}
+
+/* While the theme is switching, colours fade instead of jumping */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease !important;
+}
+
