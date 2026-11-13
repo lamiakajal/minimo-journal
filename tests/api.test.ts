@@ -117,3 +117,68 @@ test("register: rejects duplicates, weak passwords and cross-origin requests", a
   assert.equal(foreign.status, 403);
 });
 
+test("login, me and logout work together", async () => {
+  await signUp("Eve", "eve@example.com");
+
+  const wrong = await loginPost(request("/api/auth/login", { method: "POST", body: { email: "eve@example.com", password: "nope12345" } }), undefined);
+  assert.equal(wrong.status, 401);
+  const unknown = await loginPost(request("/api/auth/login", { method: "POST", body: { email: "ghost@example.com", password: "nope12345" } }), undefined);
+  assert.equal(unknown.status, 401);
+  assert.equal((await read(wrong)).error, (await read(unknown)).error); // same message: nothing leaks
+
+  const ok = await loginPost(request("/api/auth/login", { method: "POST", body: { email: "eve@example.com", password: "pass12345" } }), undefined);
+  assert.equal(ok.status, 200);
+  const cookie = cookieFrom(ok);
+
+  const me = await read(await meGet(request("/api/auth/me", { cookie }), undefined));
+  assert.equal((me.user as { email: string }).email, "eve@example.com");
+  assert.equal((await read(await meGet(request("/api/auth/me"), undefined))).user, null);
+
+  const out = await logoutPost(request("/api/auth/logout", { method: "POST", cookie }), undefined);
+  assert.match(out.headers.get("set-cookie") ?? "", /Max-Age=0/);
+});
+
+test("a forged or tampered session cookie is not accepted", async () => {
+  const { cookie } = await signUp("Fay", "fay@example.com");
+  const [name, token] = cookie.split("=");
+  const tampered = `${name}=${token.slice(0, -3)}abc`;
+  assert.equal((await read(await meGet(request("/api/auth/me", { cookie: tampered }), undefined))).user, null);
+  assert.equal(
+    (await likePost(request(`/api/posts/${SLUG}/like`, { method: "POST", cookie: tampered }), slugContext(SLUG))).status,
+    401
+  );
+});
+
+test("login is rate limited", async () => {
+  process.env.RATE_LIMIT_MAX = "3";
+  resetWriteLimiter();
+  const attempt = () =>
+    loginPost(request("/api/auth/login", { method: "POST", body: { email: "x@example.com", password: "whatever1" } }), undefined);
+  await attempt();
+  await attempt();
+  await attempt();
+  const blocked = await attempt();
+  assert.equal(blocked.status, 429);
+  assert.ok(blocked.headers.get("retry-after"));
+  delete process.env.RATE_LIMIT_MAX;
+});
+
+test("posts: list, filter, search, paginate and read one", async () => {
+  const all = await read(await postsGet(request("/api/posts?limit=24"), undefined));
+  assert.equal(all.total, 9);
+
+  const music = await read(await postsGet(request("/api/posts?category=music&limit=24"), undefined));
+  assert.ok((music.items as { category: string }[]).every((item) => item.category === "music"));
+
+  const search = await read(await postsGet(request("/api/posts?q=fog"), undefined));
+  assert.ok((search.items as { slug: string }[]).some((item) => item.slug === "what-the-fog-taught-me-about-walking"));
+
+  const pageTwo = await read(await postsGet(request("/api/posts?page=2&limit=4"), undefined));
+  assert.equal(pageTwo.page, 2);
+
+  const one = await read(await postGet(request(`/api/posts/${SLUG}`), slugContext(SLUG)));
+  assert.equal((one.post as { slug: string }).slug, SLUG);
+  assert.deepEqual(one.reactions, { likes: 0, liked: false, bookmarked: false });
+  assert.equal((await postGet(request("/api/posts/missing"), slugContext("missing"))).status, 404);
+});
+
