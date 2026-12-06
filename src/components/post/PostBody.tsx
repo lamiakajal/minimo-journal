@@ -11,7 +11,7 @@ export default function PostBody({ blocks }: PostBodyProps) {
   const firstParagraph = blocks.findIndex((block) => block.type === "p");
 
   return (
-    <div className="space-y-7 text-xl leading-[1.85]">
+    <div className="space-y-6 text-lg leading-[1.75] sm:space-y-7 sm:text-xl sm:leading-[1.85]">
       {blocks.map((block, index) => {
         switch (block.type) {
           case "p":
