@@ -85,7 +85,7 @@ export default function Footer() {
         {/* Giant outlined wordmark */}
         <p
           aria-hidden="true"
-          className="text-outline mt-14 select-none text-center font-display text-[26vw] font-semibold italic leading-[0.8] tracking-tight sm:text-[22vw]"
+          className="text-outline mt-14 select-none text-center font-display text-[26vw] font-semibold italic leading-[0.8] tracking-tight sm:text-[length:min(22vw,20rem)]"
         >
           Minimo
         </p>

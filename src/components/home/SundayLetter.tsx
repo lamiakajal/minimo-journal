@@ -11,7 +11,7 @@ export default function SundayLetter() {
           text="Free every Sunday • Never any spam • "
           className="absolute -right-10 -top-10 h-40 w-40 opacity-70 sm:right-8 sm:top-8 sm:h-44 sm:w-44"
         />
-        <p className="label text-accent">06 · The Sunday letter</p>
+        <p className="label text-accent">05 · The Sunday letter</p>
         <h2 className="mt-4 max-w-2xl text-4xl font-medium sm:text-5xl lg:text-6xl">
           One story and one photograph, every Sunday morning.
         </h2>

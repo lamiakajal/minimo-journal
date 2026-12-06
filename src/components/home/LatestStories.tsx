@@ -10,11 +10,11 @@ interface LatestStoriesProps {
   posts: Post[];
 }
 
-/** An uneven editorial grid: one large story, two small ones beside it, then a row of three. */
+/** An uneven editorial grid: one large story, three small ones beside it, then a row of three. */
 export default function LatestStories({ posts }: LatestStoriesProps) {
   const [lead, ...rest] = posts;
-  const side = rest.slice(0, 2);
-  const row = rest.slice(2, 5);
+  const side = rest.slice(0, 3);
+  const row = rest.slice(3, 6);
 
   return (
     <section className="px-5 py-20 sm:px-8 sm:py-28">
@@ -53,7 +53,7 @@ export default function LatestStories({ posts }: LatestStoriesProps) {
         )}
 
         {row.length > 0 && (
-          <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3">
             {row.map((post, index) => (
               <Reveal key={post.slug} delay={(index % 3) * 120}>
                 <StoryCard post={post} />

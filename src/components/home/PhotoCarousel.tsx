@@ -81,7 +81,8 @@ export default function PhotoCarousel({ photos }: PhotoCarouselProps) {
       <ul
         ref={trackRef}
         aria-label="Photodiary photographs"
-        className="mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-10 pt-6 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-10 pt-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ paddingInline: "max(1.25rem, calc((100vw - 80rem) / 2 + 2rem))" }}
       >
         {photos.map((photo, index) => (
           <li

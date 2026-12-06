@@ -25,7 +25,7 @@ export default function Letters({ letters }: LettersProps) {
     >
       <div className="mx-auto max-w-5xl">
         <Reveal>
-          <p className="label text-accent">04 · From the inbox</p>
+          <p className="label text-accent">03 · From the inbox</p>
           <h2 className="mt-3 text-4xl font-medium sm:text-5xl lg:text-6xl">Letters from readers</h2>
         </Reveal>
 
