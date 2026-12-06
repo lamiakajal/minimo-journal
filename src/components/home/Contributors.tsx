@@ -8,7 +8,7 @@ export default function Contributors() {
     <section className="px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          label="05 · The makers"
+          label="04 · The makers"
           title="Who writes and photographs"
           intro="Minimo is made by a small group who would rather publish one good story than ten quick ones."
         />
