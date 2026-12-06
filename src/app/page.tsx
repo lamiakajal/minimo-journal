@@ -22,7 +22,7 @@ export default async function HomePage() {
     <>
       {cover && <Hero post={cover} picks={others.slice(0, 3)} />}
       <TickerBand />
-      <LatestStories posts={others.slice(0, 6)} />
+      <LatestStories posts={others.slice(0, 7)} />
       <PhotoCarousel photos={photodiary} />
       <PullQuote
         quote="We were not escaping anything. We were just making room for the people we usually only text."
