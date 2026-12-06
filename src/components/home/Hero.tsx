@@ -55,8 +55,8 @@ export default function Hero({ post, picks }: HeroProps) {
           </div>
         </div>
 
-        <div className="relative order-1 lg:order-2 lg:col-span-7">
-          <Link href={`/journal/${post.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-wash sm:aspect-[16/11]" aria-label={post.title}>
+        <div className="relative order-1 lg:order-2 lg:col-span-7 lg:min-h-[40rem]">
+          <Link href={`/journal/${post.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-wash sm:aspect-[16/11] lg:absolute lg:inset-0 lg:aspect-auto" aria-label={post.title}>
             <Image
               src={post.cover.src}
               alt={post.cover.alt}
