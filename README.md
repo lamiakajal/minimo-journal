@@ -27,10 +27,13 @@ Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [l
 - [Screenshots](#-screenshots)
 - [What makes Minimo special](#-what-makes-minimo-special)
 - [Features](#-features)
+- [Architecture](#-architecture)
 - [Tech stack](#-tech-stack)
 - [Getting started](#-getting-started)
 - [API at a glance](#-api-at-a-glance)
 - [Project structure](#-project-structure)
+- [Quality](#-quality)
+- [Roadmap](#-roadmap)
 - [Deployment](#-deployment) · [SEO](#-seo) · [Contributing](#-contributing) · [License](#-license)
 
 </details>
@@ -122,6 +125,42 @@ Most portfolio sites are a page of cards. Minimo is a small **publishing platfor
 - Strict TypeScript, ESLint, **48 automated tests** (JWT, passwords, validation, both database layers, every API flow) and a GitHub Actions pipeline.
 - Accessible: skip link, labelled forms, keyboard navigation, focus styles and full `prefers-reduced-motion` support.
 - SEO: metadata, Open Graph, per-article structured data (`BlogPosting`), search box markup, dynamic `sitemap.xml`, `robots.txt` and a web manifest.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+  Browser["Browser"] --> Next["Next.js App Router"]
+  Next --> Pages["Pages<br/>Server Components + client islands"]
+  Next --> API["API route handlers"]
+  API --> Guard["Same-origin check<br/>Rate limit<br/>Zod validation"]
+  Guard --> Auth["JWT cookie check"]
+  Auth --> Repos{"getRepos()"}
+  Repos -- "MONGODB_URI set" --> Mongo[("MongoDB<br/>via Mongoose")]
+  Repos -- "otherwise" --> Memory[("In-memory<br/>demo database")]
+```
+
+```mermaid
+sequenceDiagram
+  participant R as Reader
+  participant B as Browser
+  participant A as /api/auth/login
+  participant D as Database
+  R->>B: Email and password
+  B->>A: POST (JSON)
+  A->>A: Validate with Zod, rate limit
+  A->>D: Find user by email
+  A->>A: Verify with scrypt (constant time)
+  A-->>B: 200 and Set-Cookie minimo_session (httpOnly JWT)
+  B->>A: Any later request (cookie sent automatically)
+  A->>A: Verify HS256 signature and expiry
+  A->>D: Load the user again (deleted accounts lose access)
+  A-->>B: Personalised response
+```
+
+Two database implementations sit behind one interface and pass the **same contract tests**. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/AUTH.md](docs/AUTH.md).
 
 ---
 
@@ -231,6 +270,30 @@ minimo-journal/
 ```
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DESIGN.md](docs/DESIGN.md).
+
+---
+
+## ✅ Quality
+
+| Check | What it covers |
+| ----- | -------------- |
+| `npm test` | 48 tests: JWT (expiry, tampering, `alg: none`), scrypt, Zod schemas, both database implementations through one contract, every API flow including admin and rate limits |
+| `npm run typecheck` | Strict TypeScript across the app, tests and scripts |
+| `npm run lint` | ESLint with the Next.js and TypeScript rule sets |
+| Visual QA | Every page was checked at 390, 820, 1280 and 1920 px in both editions: no horizontal overflow and no console errors |
+| Accessibility | Skip link, labelled fields, focus rings, `aria-*` on custom controls, reduced-motion support |
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Rich-text editor for administrators (today articles are published through the API or `src/content`)
+- [ ] Email delivery for the Sunday letter
+- [ ] Article drafts and scheduled publishing
+- [ ] Self-hosted fonts option
+- [ ] Optional Better Auth / OAuth providers
+
+Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
