@@ -1,6 +1,6 @@
 {
   "name": "minimo-journal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Minimo - a black-and-white lifestyle, music, travel and photo-diary magazine. Full-stack Next.js, TypeScript, Mongoose and JWT. By Lamia Kajal.",
   "private": true,
   "engines": {
