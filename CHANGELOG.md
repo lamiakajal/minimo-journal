@@ -3,6 +3,19 @@
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com),
 and the project uses [Semantic Versioning](https://semver.org).
 
+## [1.0.1]
+
+### Fixed
+- The round stamp no longer overlaps its own text, and its position can be set by the page that uses it.
+- The cover photograph fills the height of its column instead of leaving a gap.
+- Home sections are numbered without gaps, the stories grid is balanced and the polaroid row lines up with the page.
+- The footer wordmark stays inside the page width on wide screens.
+- Article text and the drop cap are sized for small screens.
+
+### Added
+- README with motion recordings, screenshots, a device banner and architecture diagrams.
+- Guide and script for retaking the screenshots (`docs/MEDIA.md`, `scripts/capture-media.mjs`).
+
 ## [1.0.0]
 
 ### Added
