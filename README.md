@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/cover.png" alt="Minimo - a quiet magazine in black and white" width="100%" />
+<img src="docs/images/devices.png" alt="Minimo on desktop, tablet and phone, in the day and night editions" width="100%" />
 
 # Minimo
 
@@ -19,6 +19,71 @@ A full-stack Next.js app with TypeScript, MongoDB (Mongoose), JWT sign-in, a day
 </div>
 
 Designed and developed by **[Lamia Kajal](https://github.com/lamiakajal)** · [lamiakajal.com](https://lamiakajal.com)
+
+<details>
+<summary><b>Table of contents</b></summary>
+
+- [See it in motion](#-see-it-in-motion)
+- [Screenshots](#-screenshots)
+- [What makes Minimo special](#-what-makes-minimo-special)
+- [Features](#-features)
+- [Tech stack](#-tech-stack)
+- [Getting started](#-getting-started)
+- [API at a glance](#-api-at-a-glance)
+- [Project structure](#-project-structure)
+- [Deployment](#-deployment) · [SEO](#-seo) · [Contributing](#-contributing) · [License](#-license)
+
+</details>
+
+---
+
+## 🎬 See it in motion
+
+Everything below is the real site running in a browser, recorded as it is.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/loading.gif" alt="The darkroom loading screen counting up to 100 percent, then wiping away to reveal the cover" /><br /><sub><b>Darkroom loading screen</b> with a live percentage and a curtain wipe</sub></td>
+    <td width="50%" align="center"><img src="docs/media/theme.gif" alt="Switching between the day and night editions" /><br /><sub><b>Day and Night editions</b>, one click, no flash</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/reader.gif" alt="Creating an account, liking and saving a story and writing a comment" /><br /><sub><b>Reader flow:</b> sign up, like, save and comment (JWT session)</sub></td>
+    <td width="50%" align="center"><img src="docs/media/mobile.gif" alt="The mobile menu, scrolling and the night edition on a phone" /><br /><sub><b>On a phone:</b> full-screen menu, swipeable polaroids, night edition</sub></td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="docs/media/tour.gif" alt="A scroll tour through the home page" width="80%" />
+  <br /><sub><b>A scroll tour</b>: headline masks, tickers, polaroid carousel, word-by-word pull quote and the vertical scroll rail</sub>
+</div>
+
+---
+
+## 📸 Screenshots
+
+| Day edition | Night edition |
+| ----------- | ------------- |
+| ![Home, day](docs/images/screens/home-light.png) | ![Home, night](docs/images/screens/home-night.png) |
+| ![An article with a drop cap](docs/images/screens/article.png) | ![The journal with filters and search](docs/images/screens/journal.png) |
+| ![Photo diary lightbox](docs/images/screens/photodiary-lightbox.png) | ![About page, night](docs/images/screens/about.png) |
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/screens/mobile-light.png" width="200" alt="Phone, day" /><br /><sub>Phone, day</sub></td>
+    <td align="center"><img src="docs/images/screens/mobile-night.png" width="200" alt="Phone, night" /><br /><sub>Phone, night</sub></td>
+    <td align="center"><img src="docs/images/screens/mobile-menu.png" width="200" alt="Phone menu" /><br /><sub>Full-screen menu</sub></td>
+    <td align="center"><img src="docs/images/screens/tablet.png" width="240" alt="Tablet" /><br /><sub>Tablet</sub></td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="docs/images/screens/notfound.png" width="70%" alt="The 404 page: a contact sheet where one frame never developed" />
+  <br /><sub>The 404 page: a contact sheet where one frame never developed</sub>
+</div>
+
+> The screenshots and recordings were captured from the real components, styles and API handlers running in headless Chromium.
+> Typefaces fall back to system serifs in that environment; with Google Fonts the headlines use Playfair Display.
+> See [docs/MEDIA.md](docs/MEDIA.md) to recapture them from your own `npm run dev`.
 
 ---
 
@@ -147,9 +212,9 @@ Full reference with examples: [docs/API.md](docs/API.md). How sign-in works: [do
 ```text
 minimo-journal/
 ├── .github/                   # CI, issue and pull request templates
-├── docs/                      # Architecture, API, auth, MongoDB, design, SEO and deployment guides
+├── docs/                      # Architecture, API, auth, MongoDB, design, SEO, media and deployment guides
 ├── public/                    # Photographs, illustrations, logo and Open Graph image
-├── scripts/                   # seed.ts, generate-secret.mjs
+├── scripts/                   # seed.ts, generate-secret.mjs, capture-media.mjs
 ├── src/
 │   ├── app/                   # Routes: pages, API route handlers, SEO files
 │   ├── components/
